@@ -504,4 +504,35 @@
       receiptEl.style.display = 'block';
 
       try {
-        const canvas = await html2canvas(receiptEl, { scale: 3, backgroundColor: '#ffffff', useCOR
+        const canvas = await html2canvas(receiptEl, { scale: 3, backgroundColor: '#ffffff', useCOR        const canvas = await html2canvas(receiptEl, {
+          scale: 2,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+          allowTaint: true
+        });
+        const link = document.createElement('a');
+        const custName = (document.getElementById('custName').value.trim() || 'customer').replace(/\s+/g, '-');
+        link.download = `SPEED-ZONE-BD-Memo-${custName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert('PNG ডাউনলোড হয়নি। অনুগ্রহ করে "রসিদ প্রিন্ট করুন" চেপে Save as PDF করুন।');
+        console.error(err);
+      } finally {
+        receiptEl.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedLogo = localStorage.getItem('sz_custom_logo');
+        applyLogoSrc(savedLogo || DEFAULT_LOGO_URL);
+      } catch (_) {
+        applyLogoSrc(DEFAULT_LOGO_URL);
+      }
+      calculate();
+    });
+  </script>
+</body>
+</html>
+
